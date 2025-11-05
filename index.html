@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenGrow – Plant Care Community</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-green-50 min-h-screen flex flex-col items-center font-sans">
+
+
+  <header class="bg-green-600 w-full text-white py-4 text-center shadow-md">
+    <h1 class="text-2xl font-bold">🌿 GreenGrow</h1>
+    <p class="text-sm text-green-100">Your friendly plant care community</p>
+  </header>
+
+  
+  <div class="w-full">
+    <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1200&q=80"
+         alt="Plants banner"
+         class="w-full h-48 object-cover" />
+  </div>
+
+  
+  <main class="w-full max-w-xl p-4">
+
+    
+    <section id="blog-section" class="my-6">
+      <h2 class="text-xl font-semibold text-green-800 mb-3 text-center">🌱 Community Plant Tips</h2>
+
+      <div id="tips-container" class="space-y-4">
+        <!-- Default Example Tip -->
+        <article class="bg-white p-4 rounded-2xl shadow flex gap-3">
+          <img src="C:\Users\ADLIEN G A\Music\contest\plant 1.jpeg"
+               alt="Plant"
+               class="w-20 h-20 rounded-xl object-cover">
+          <div>
+            <h3 class="font-semibold text-green-700">Watering Tip</h3>
+            <p class="text-gray-700 mt-1 text-sm">
+              Water your plants early in the morning to reduce evaporation.
+            </p>
+            <p class="text-xs text-gray-500 mt-2">Posted by: Admin</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FORM SECTION -->
+    <section id="form-section" class="my-8">
+      <h2 class="text-xl font-semibold text-green-800 mb-3 text-center">🌸 Share Your Tip</h2>
+      <form id="tipForm" class="bg-white p-5 rounded-2xl shadow space-y-3">
+        <div>
+          <label class="block font-medium text-gray-700">Your Name:</label>
+          <input type="text" id="name" class="w-full border rounded-md p-2 focus:ring-2 focus:ring-green-400" placeholder="Enter your name:" />
+          <p id="nameError" class="text-red-500 text-sm hidden">Please enter your name.</p>
+        </div>
+
+        <div>
+          <label class="block font-medium text-gray-700">Tip Title:</label>
+          <input type="text" id="title" class="w-full border rounded-md p-2 focus:ring-2 focus:ring-green-400" placeholder="e.g., Caring for Ferns" />
+          <p id="titleError" class="text-red-500 text-sm hidden">Please enter a title.</p>
+        </div>
+
+        <div>
+          <label class="block font-medium text-gray-700">Your Tip:</label>
+          <textarea id="tip" rows="3" class="w-full border rounded-md p-2 focus:ring-2 focus:ring-green-400" placeholder="Share your plant care wisdom..."></textarea>
+          <p id="tipError" class="text-red-500 text-sm hidden">Please enter your tip.</p>
+        </div>
+
+        <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 w-full">
+          Submit Tip
+        </button>
+      </form>
+    </section>
+  </main>
+
+ 
+  <footer class="w-full text-center py-4 text-gray-600 text-sm border-t mt-auto">
+    © 2025 GreenGrow Community 🌿
+  </footer>
+
+  
+  <script>
+    const tips = [];
+    const form = document.getElementById("tipForm");
+    const container = document.getElementById("tips-container");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      
+      const name = document.getElementById("name").value.trim();
+      const title = document.getElementById("title").value.trim();
+      const tip = document.getElementById("tip").value.trim();
+
+    
+      const nameErr = document.getElementById("nameError");
+      const titleErr = document.getElementById("titleError");
+      const tipErr = document.getElementById("tipError");
+
+      nameErr.classList.add("hidden");
+      titleErr.classList.add("hidden");
+      tipErr.classList.add("hidden");
+
+      let valid = true;
+      if (!name) { nameErr.classList.remove("hidden"); valid = false; }
+      if (!title) { titleErr.classList.remove("hidden"); valid = false; }
+      if (!tip) { tipErr.classList.remove("hidden"); valid = false; }
+
+      if (!valid) return;
+
+      
+      const newTip = { name, title, tip };
+      tips.push(newTip);
+
+      const article = document.createElement("article");
+      article.className = "bg-white p-4 rounded-2xl shadow flex gap-3";
+
+      const randomImg = [
+        "plant 2.jpeg",
+        "plant 3.jpeg",
+        "plant 4.jpeg"
+      ];
+      const imgSrc = randomImg[Math.floor(Math.random() * randomImg.length)];
+
+      article.innerHTML = `
+        <img src="${imgSrc}" alt="Plant" class="w-20 h-20 rounded-xl object-cover">
+        <div>
+          <h3 class="font-semibold text-green-700">${title}</h3>
+          <p class="text-gray-700 mt-1 text-sm">${tip}</p>
+          <p class="text-xs text-gray-500 mt-2">Posted by: ${name}</p>
+        </div>
+      `;
+
+      container.appendChild(article);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
